@@ -1,57 +1,31 @@
 class Solution {
   public:
-  bool detectcycle(int src ,vector<int>& visited , vector<vector<int>> &adj ){
-      visited[src] = 1;
-      queue <pair <int , int>> q;
-      q.push({src , -1});
-      while(!q.empty()){
-          int node = q.front().first;
-          int parent = q.front().second;
-          q.pop();
-          for(auto it : adj[node]){
-              if(!visited[it]){
-                  visited[it] = 1;
-                  q.push({it , node});
-              }
-              else if(it != parent){
-                  return true;
-              }
-          }
-      }
-      return 0;
-  }
     bool isCycle(vector<vector<int>>& adj) {
         int n = adj.size();
-        vector<int> visited(n, 0);
-        
-        for(int i = 0 ; i < n ; i++ ){
-            if(!visited[i]){
-                if(detectcycle(i , visited , adj) == true){
+        vector<int> vis(n , 0);
+        for(int i = 0 ; i < n ; i++){
+            if(!vis[i]){
+                if(detectcycle(i , -1 , vis , adj)== true){
                     return true;
                 }
             }
         }
         return false;
+        
+        
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+    bool detectcycle(int node , int parent , vector<int> &vis ,vector<vector<int>>& adj ){
+        vis[node] = 1;
+        for(auto it : adj[node]){
+            if(!vis[it]){
+                if(detectcycle(it , node , vis , adj)== true){
+                    return true;
+                }
+            }
+            else if( it != parent){
+                return true;
+            }
+        }
+        return false;
+    }
 };
